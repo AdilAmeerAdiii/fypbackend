@@ -3,3 +3,5 @@ node_modules/
 # Firebase service-account key: full admin access to the Firebase project.
 firebase-service-account.json
 *firebase-adminsdk*.json
+# Netlify CLI local state
+.netlify/

@@ -1,0 +1,19 @@
+# Netlify runs the API as a serverless function (netlify/functions/api.js).
+# Set MONGODB_URI, MONGODB_DB, JWT_SECRET and NODE_ENV in the Netlify site's
+# environment variables, not here.
+
+[build]
+  # No build step: Netlify installs the packages and bundles the function.
+  command = "echo No build step needed"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  # The in-memory test database is only for `npm test`; skip its download.
+  MONGOMS_DISABLE_POSTINSTALL = "1"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

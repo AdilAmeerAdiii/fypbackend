@@ -32,6 +32,22 @@ belong to only one account.
 
 Stop it with Ctrl+C.
 
+## Deploy on Netlify
+
+`netlify.toml` runs the API as a Netlify Function
+(`netlify/functions/api.js`): every `/api/*` address goes to it, and
+`/api/health` shows whether it is up and connected to the database.
+
+1. In the Netlify site's **Environment variables**, set `MONGODB_URI`,
+   `MONGODB_DB` (`pathivox`), `JWT_SECRET` and `NODE_ENV` (`production`).
+   Netlify does not read `.env`.
+2. In Atlas, **Network Access** must allow `0.0.0.0/0`: Netlify's servers
+   have no fixed IP address.
+3. In Netlify, **Visitor access** must be off (no password or team login),
+   or the app gets a login page instead of the API.
+4. Push to GitHub; Netlify deploys by itself. Then run the app with
+   `flutter run --dart-define=API_BASE_URL=https://<your-site>.netlify.app`
+
 ## What is saved
 
 Collection `users`, one document per account:
@@ -70,9 +86,9 @@ password, same answer for both), 401 `NOT_SIGNED_IN` / `INVALID_TOKEN` /
 npm test
 ```
 
-They run on a throwaway in-memory MongoDB, never the Atlas database in
-`.env`. (They use Node's own test runner: under Jest the current MongoDB
-driver cannot connect.)
+They test the API and the Netlify function on a throwaway in-memory
+MongoDB, never the Atlas database in `.env`. (They use Node's own test
+runner: under Jest the current MongoDB driver cannot connect.)
 
 ## Later
 

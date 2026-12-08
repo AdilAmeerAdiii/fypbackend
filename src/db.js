@@ -2,9 +2,12 @@ const mongoose = require('mongoose');
 
 const User = require('./models/User');
 
-/** Connects, then builds the indexes that keep email and phone unique. */
-async function connectDatabase(uri, dbName) {
-  await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 10_000 });
+/**
+ * Connects, then builds the indexes that keep email and phone unique.
+ * Gives up after [timeoutMs] if MongoDB can't be reached.
+ */
+async function connectDatabase(uri, dbName, { timeoutMs = 10_000 } = {}) {
+  await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: timeoutMs });
   await User.createIndexes();
 }
 
